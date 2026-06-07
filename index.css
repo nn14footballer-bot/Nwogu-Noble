@@ -1,0 +1,295 @@
+/* ==========================================
+   1. COLOR PALETTES & THEMES
+   ========================================== */
+
+/* Default Light Theme Configuration */
+:root {
+  /* Layout Backgrounds */
+  --site-bg-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c');
+  --body-bg-overlay: rgba(245, 247, 250, 0.85); /* Light overlay to wash out the dark image */
+  
+  /* Glassmorphism Variables */
+  --glass-bg: rgba(255, 255, 255, 0.45);        /* Semi-transparent white */
+  --glass-border: rgba(255, 255, 255, 0.6);     /* Bright reflective edge */
+  --glass-blur: 12px;                            /* Frosting strength */
+
+  /* Typography & Accents */
+  --text-main: #1e293b;                          /* Deep slate gray */
+  --text-muted: #64748b;                        /* Medium gray for descriptions */
+  --accent-color: #0284c7;                      /* Vivid ocean blue */
+  --card-shadow: rgba(0, 0, 0, 0.05);           /* Soft, light shadow */
+}
+
+/* Premium Dark Theme Configuration */
+body.dark-theme {
+  /* Layout Backgrounds */
+  --body-bg-overlay: rgba(10, 10, 12, 0.88);    /* Deep midnight overlay to darken the background */
+  
+  /* Glassmorphism Variables */
+  --glass-bg: rgba(20, 20, 25, 0.55);           /* Dark, deep glass tint */
+  --glass-border: rgba(255, 255, 255, 0.08);    /* Subtle, faint metallic edge */
+  --glass-blur: 16px;                            /* Stronger frost effect for dark mode */
+
+  /* Typography & Accents */
+  --text-main: #f8fafc;                          /* Ultra-bright white/gray */
+  --text-muted: #94a3b8;                        /* Cool gray for secondary text */
+  --accent-color: #38bdf8;                      /* Glowing neon electric blue */
+  --card-shadow: rgba(0, 0, 0, 0.5);            /* Heavy, deep shadow for depth */
+}
+ html {
+    scroll-behavior: smooth;
+}
+
+/* ==========================================
+   1. COLOR PALETTES & THEMES
+   ========================================== */
+
+:root {
+  --site-bg-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c');
+  --body-bg-overlay: rgba(245, 247, 250, 0.55); 
+  
+  --glass-bg: rgba(255, 255, 255, 0.45);        
+  --glasses-bg: rgba(255, 255, 255, 0.25);        
+  --glass-border: rgba(255, 255, 255, 0.6);     
+  --glass-blur: 12px;                            
+
+  --text-main: #000000;                          
+  --text-muted: #64748b;                        
+  --accent-color: #0284c7;                      
+  --card-shadow: rgba(0, 0, 0, 0.05);           
+}
+
+body.dark-theme {
+  --body-bg-overlay: rgba(10, 10, 12, 0.88);    
+  
+  --glass-bg: rgba(20, 20, 25, 0.55);           
+  --glasses-bg: rgba(20, 20, 25, 0.35);           
+  --glass-border: rgba(255, 255, 255, 0.08);    
+  --glass-blur: 16px;                            
+
+  --text-main: #f8fafc;                          
+  --text-muted: #94a3b8;                        
+  --accent-color: #38bdf8;                      
+  --card-shadow: rgba(0, 0, 0, 0.5);            
+}
+
+/* ==========================================
+   GLOBAL BODY STYLES
+   ========================================== */
+
+body {
+  margin: 0;
+  padding: 0;
+  display: flex; /* RECTIFIED: Changed from flexbox */
+  flex-direction: column; /* Encourages sequential downstacking of full-width components */
+  justify-content: flex-start;
+  align-items: center;
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  color: var(--text-main);
+  
+  background-image: linear-gradient(var(--body-bg-overlay), var(--body-bg-overlay)), var(--site-bg-image);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; 
+  background-repeat: no-repeat;
+  
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+.header {
+    width: 100%;
+    height: auto; /* RECTIFIED: Auto allows dynamic text wrapping on smaller devices */
+    padding: 15px 0;
+    background-color: var(--glasses-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px; 
+    margin: 0 auto; 
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* Safeguards header hierarchy position so elements don't slide over it */
+}
+
+nav {
+    border: none;
+    background: none;
+}
+
+.nav-link {
+    text-decoration: underline;
+    color: var(--accent-color);
+    font-size: 13px;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+.header-h1 {
+    font-weight: bolder;
+    font-size: larger;
+    margin-left: 10px;
+}
+
+/* ==========================================
+   BUTTON ARCHITECTURE
+   ========================================== */
+
+.whatsapp-btn, .x-btn, .telegram-btn, .instagram-btn, .facebook-btn, .github-btn, .linkedin-btn, .email-btn {
+    color: white;
+    border: 1px solid #555;
+    padding: 20px 70px;
+    border-radius: 8px;
+    margin: 10px;
+    min-width: 150px;
+    cursor: pointer;
+}
+
+.whatsapp-btn { background-color: #25D366; }
+.x-btn { background-color: #000000; }
+.telegram-btn { background-color: #24A1DE; }
+.facebook-btn { background-color: #1877F2; }
+.github-btn { background-color: #24292E; }
+.linkedin-btn { background-color: #0077B5; }
+.instagram-btn { background: linear-gradient(45deg, #FCAF45 0%, #F56040 25%, #E1306C 50%, #C13584 75%, #833AB4 100%); }
+.email-btn { background: linear-gradient(to right, #4285F4 0%, #EA4335 40%, #FBBC05 70%, #34A853 100%); }
+
+.fa-telegram, .fa-facebook {
+    background-color: white;
+    border: none;
+    border-radius: 50%;
+}
+.fa-telegram { color:#24A1DE; }
+.fa-facebook { color:#1877F2; }
+.fa-x-twitter { color: white; }
+.fa-instagram { color: black; }
+
+/* ==========================================
+   LAYOUT MODULES (Glass Container Systems)
+   ========================================== */
+.contact, .about, .skills, .projects, .profile {
+    display: flex; /* RECTIFIED: Changed from flexbox */
+    flex-direction: column;
+    width: 95%;
+    max-width: 1200px;
+    margin: 30px auto; 
+    padding: 40px 20px; /* Provides inside spacing natively */
+    background-color: var(--glass-bg);
+    border: 1px solid var(--glass-border); /* RECTIFIED: Added missing parameters */
+    backdrop-filter: blur(var(--glass-blur)); /* Enables the glass frosting engine */
+    box-shadow: 0 8px 32px 0 var(--card-shadow);
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* RECTIFIED: Swapped static rigid heights for elastic padding containment */
+.contact { min-height: 50vh; border-radius: 20px; }
+.about { min-height: 40vh; border-radius: 8px; }
+.profile { min-height: 30vh; border-radius: 8px; gap: 10px;}
+.projects { min-height: 60vh; border-radius: 8px;}
+.skills { min-height: 80vh; border-radius: 8px; }
+.fa-user{ height: 70px; width: 70px; border: 1px solid #555; border-radius: 35px;}
+.profile-tag{ color: var(--accent-color);}
+.highlight { font-weight: bolder; }
+.skills-h1 { font-weight: bolder; }
+.skill-title { text-decoration: underline; font-weight: bold;  }
+
+.fa-html5 { color: #EA4335; background-color: white; text-decoration: none; }
+.fa-css3 { color: white; background-color: #0077B5; text-decoration: none; }
+.fa-js { color: black; background-color: yellow; text-decoration: none; }
+
+footer {
+    display: flex;
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.toggle-btn {
+    margin-left: 20px;
+    margin-top: 10px;
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+.profile-button, .profile-btn{
+ min-width: 150px;
+ padding: 15px 40px;
+ font-weight: bold;
+ border-radius: 8px;
+ border: 1px solid #555;
+ font-family: Arial, Helvetica, sans-serif;
+}
+.profile-button{
+     background: linear-gradient(45deg, red 0%, orange 30%, yellow 40%, greenyellow 70%, green 100%);
+}
+.profile-btn{
+     background: linear-gradient(45deg, green 0%, rgb(10, 146, 105) 30%, blue 40%, rgb(136, 5, 125)70%, rgb(221, 14, 24) 100%);
+}
+.fa-fire{
+    color: orange;
+    background: linear-gradient(45deg, black 40%, #333 100%);
+}
+.project-card{
+    border: 1px solid #555;
+    width: 90%;
+    max-width: 90%;
+    margin: 20px;
+    border-radius: 8px;
+    min-height: 40vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    flex-direction: column;
+}
+.image-card{
+  border: 1px solid gold;
+    width: 90%;
+    max-width: 90%;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;  
+    justify-content: center;
+    flex-direction: column;
+    min-height: 40vh;
+}
+.card-img{
+    width: 99.99%;
+    border-radius: 8px;
+    height: 99.99%;
+    align-self: stretch;
+}
+.project-h1{
+    color: var(--accent-color);
+}
+.visit-web{
+    min-width: 150px;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #555;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: linear-gradient(45deg, #FF4F00 65%, white 100%);
+}
+.technologies{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    gap: 7px;
+}
+button{
+    cursor: pointer;
+}
+button:hover{
+   transform: scale(1.1);
+   transition: 0.2s ease-in-out;
+}
+.projects-title{
+    font-weight: bolder;
+}
